@@ -564,6 +564,7 @@ const defaultBuiltinExtensions = {
     nineInOne: () => require('../extensions/scratch_nine_in_one'),
     // Nbmod bultins
     claudeai: () => require('../extensions/scratch3_claudeai')
+    Vercel Api: () => require('../extensions/nb-vercelapi')
 		
 };
 const CORE_EXTENSIONS = [

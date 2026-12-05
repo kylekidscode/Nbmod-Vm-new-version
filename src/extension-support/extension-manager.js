@@ -562,6 +562,8 @@ const defaultBuiltinExtensions = {
     truckbott: () => require('../extensions/scratch_truckbott'),
     battleCar: () => require('../extensions/scratch_battle_car'),
     nineInOne: () => require('../extensions/scratch_nine_in_one'),
+    // Nbmod bultins
+    claudeai: () => require('../extensions/scratch3_claudeai')
 		
 };
 const CORE_EXTENSIONS = [

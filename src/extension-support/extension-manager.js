@@ -565,6 +565,7 @@ const defaultBuiltinExtensions = {
     // Nbmod bultins
     claudeai: () => require('../extensions/scratch3_claudeai')
     Vercel Api: () => require('../extensions/nb-vercelapi')
+    Uk map: () => require('../extensions/scratch3-uk-map-extension')
 		
 };
 const CORE_EXTENSIONS = [

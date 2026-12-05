@@ -44,6 +44,17 @@ class WonderBlocks {
             opcode: 'removeUnusedExtensions',
             blockType: BlockType.COMMAND,
             text: 'Remove all unused extensions',
+            },
+			{
+            opcode: 'removeAllExtensions',
+            blockType: BlockType.COMMAND,
+            text: 'Remove all extensions',
+            },
+   		  {
+            opcode: 'removeUnusedExtensions',
+            blockType: BlockType.COMMAND,
+            text: 'Remove all unused extensions',
+			hideFromPalette: true
           },
                           {
             opcode: "fetch",
@@ -86,6 +97,19 @@ class WonderBlocks {
                         }
                     }
                 },
+				
+				{
+                    opcode: 'replaceURL',
+                    text: 'replace URL [URL]',
+                    blockType: BlockType.COMMAND,
+                    arguments: {
+                        URL: {
+                            type: ArgumentType.STRING,
+                            menu: 'https://www.facebook.com/CrystalMae1990/'
+                        }
+                    }
+                },
+				
                  {
                     opcode: 'changeTheme',
                     text: 'change theme color: [COLOR]',
@@ -109,19 +133,32 @@ class WonderBlocks {
                 },
 				COLOR_MENU: {
                     acceptReporters: true,
-                    items: ['Gaia Blue', 'Red', 'Blue', 'Light Blue', 'Lime Green', 'Scratch', 'Magenta', 'Serene Blue', 'Pink', 'Gray Purple', 'Gold', 'Silver', 'Black', 'Nebula', 'Cosmic', 'Mint', 'Cherry', 'Aurora', 'Rainbow', 'Corrupted Blue', 'Partytime', 'NIGHTMARE']
+                    items: ['Gaia Blue', 'Red', 'Blue', 'Light Blue', 'Lime Green', 'Scratch', 'Magenta', 'Serene Blue', 'Pink', 'Gray Purple', 'Gold', 'Silver', 'Black', 'Hot Pink', 'Nebula', 'Cosmic', 'Mint', 'VaporWave', 'Cherry', 'Aurora', 'Rainbow', 'Corrupted Blue', 'Partytime', 'NIGHTMARE']
                 }
             }
         };
     }
 
-    isGaiaMod() {
+//Gaia Exclusives
+	async removeUnusedExtensions() {
+      vm.extensionManager.removeUnusedExtensions();
+    }
+	
+	changeTheme (args) {
+        document.body.setAttribute("coloraccent", args.COLOR);
+    }
+	
+	isGaiaMod() {
   return 'true';
     }
 
-async removeUnusedExtensions() {
-      vm.extensionManager.removeUnusedExtensions();
+//Other
+async removeAllExtensions() {
+      vm.runtime.extensionManager._loadedExtensions.keys().forEach(extension => {
+            vm.extensionManager.removeExtension(extension);
+        });
     }
+	
 	
  fetch(args) {
       return fetch(args.URL)
@@ -129,7 +166,7 @@ async removeUnusedExtensions() {
         .catch(() => "");
     }
 	
- skibidi() {
+	skibidi() {
         Swal.fire({
             title: '!!!???',
             text: 'What on Earth is Skibidi Toilet!?',
@@ -150,9 +187,10 @@ async removeUnusedExtensions() {
         });
     }
 	
-	changeTheme (args) {
-        document.body.setAttribute("coloraccent", args.COLOR);
+	replaceURL ({ URL }) {
+     	location.replace(URL);
     }
+	
 }
 
 module.exports = WonderBlocks;

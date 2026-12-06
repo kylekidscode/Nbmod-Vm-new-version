@@ -19,13 +19,13 @@ jobs:
         with:
           token: ${{ secrets.T }}
           event-type: update
-          repository: GaiaMod-Main/gaiamod-main.github.io
+          repository: NeublaMod-Main/neublamod-main.github.io
       - name: Repository Dispatch2
         uses: peter-evans/repository-dispatch@v2.0.1
         with:
           token: ${{ secrets.T }}
           event-type: update
-          repository: GaiaMod-Main/GaiaMod-Packager
+          repository: NeublaMod-Main/NeublaMod-Packager
       
       - uses: actions/setup-node@v3
         with:

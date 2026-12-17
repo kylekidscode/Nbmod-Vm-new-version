@@ -142,4 +142,4 @@ class NeublaModBlocks {
     }
 }
 
-module.exports = TurboWarpBlocks;
+module.exports = NeublaModBlocks;

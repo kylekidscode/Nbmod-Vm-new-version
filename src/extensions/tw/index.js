@@ -21,6 +21,7 @@ class TurboWarpBlocks {
             docsURI: 'https://docs.turbowarp.org/blocks',
             menuIconURI: iconURI,
             blockIconURI: iconURI,
+
             blocks: [
                 {
                     opcode: 'getLastKeyPressed',
@@ -30,6 +31,27 @@ class TurboWarpBlocks {
                         description: 'Returns the last key pressed'
                     }),
                     blockType: BlockType.REPORTER
+                },
+                {
+                    opcode: 'getAllKeysPressed',
+                    text: 'get all keys pressed',
+                    blockType: BlockType.REPORTER
+                },
+                {
+                    opcode: 'getButtonIsDown',
+                    text: formatMessage({
+                        id: 'tw.blocks.buttonIsDown',
+                        default: '[MOUSE_BUTTON] mouse button down?',
+                        description: 'Returns whether a mouse button is down'
+                    }),
+                    blockType: BlockType.BOOLEAN,
+                    arguments: {
+                        MOUSE_BUTTON: {
+                            type: ArgumentType.NUMBER,
+                            menu: 'mouseButton',
+                            defaultValue: '0'
+                        }
+                    }
                 },
                 {
                     opcode: 'pi',
@@ -57,24 +79,9 @@ class TurboWarpBlocks {
                         description: 'Returns tau'
                     }),
                     blockType: BlockType.REPORTER
-                },
-                {
-                    opcode: 'getButtonIsDown',
-                    text: formatMessage({
-                        id: 'tw.blocks.buttonIsDown',
-                        default: '[MOUSE_BUTTON] mouse button down?',
-                        description: 'Returns whether a mouse button is down'
-                    }),
-                    blockType: BlockType.BOOLEAN,
-                    arguments: {
-                        MOUSE_BUTTON: {
-                            type: ArgumentType.NUMBER,
-                            menu: 'mouseButton',
-                            defaultValue: '0'
-                        }
-                    }
                 }
             ],
+
             menus: {
                 mouseButton: {
                     items: [
@@ -109,8 +116,17 @@ class TurboWarpBlocks {
         };
     }
 
+    getAllKeysPressed (args, util) {
+        return util.ioQuery('keyboard', 'getAllKeysPressed');
+    }
+
     getLastKeyPressed (args, util) {
         return util.ioQuery('keyboard', 'getLastKeyPressed');
+    }
+
+    getButtonIsDown (args, util) {
+        const button = Cast.toNumber(args.MOUSE_BUTTON);
+        return util.ioQuery('mouse', 'getButtonIsDown', [button]);
     }
 
     pi () {
@@ -123,11 +139,6 @@ class TurboWarpBlocks {
 
     t () {
         return Math.PI * 2;
-    }
-
-    getButtonIsDown (args, util) {
-        const button = Cast.toNumber(args.MOUSE_BUTTON);
-        return util.ioQuery('mouse', 'getButtonIsDown', [button]);
     }
 }
 

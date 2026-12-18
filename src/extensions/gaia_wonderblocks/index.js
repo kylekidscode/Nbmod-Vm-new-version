@@ -35,12 +35,6 @@ class WonderBlocks {
             blockIconURI: iconURI,
             blocks: [
 			{
-            opcode: 'isGaiaMod',
-            blockType: BlockType.BOOLEAN,
-            text: 'Is GaiaMod?',
-			disableMonitor: true,
-            },
-			{
             opcode: 'removeUnusedExtensions',
             blockType: BlockType.COMMAND,
             text: 'Remove all unused extensions',
@@ -146,10 +140,6 @@ class WonderBlocks {
 	
 	changeTheme (args) {
         document.body.setAttribute("coloraccent", args.COLOR);
-    }
-	
-	isGaiaMod() {
-  return 'true';
     }
 
 //Other

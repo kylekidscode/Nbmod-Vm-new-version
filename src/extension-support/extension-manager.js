@@ -571,6 +571,7 @@ const defaultBuiltinExtensions = {
     nbmod: () => require('../extensions/nbmod')
     // even more mods
     iftttWebhooks: () => require('../extensions/scratch3_iftttWebhooks')
+    pasorich: () => require('../extensions/scratch3_pasorich')
 		
 };
 const CORE_EXTENSIONS = [

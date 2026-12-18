@@ -572,6 +572,7 @@ const defaultBuiltinExtensions = {
     // even more mods
     iftttWebhooks: () => require('../extensions/scratch3_iftttWebhooks')
     pasorich: () => require('../extensions/scratch3_pasorich')
+    numberbank: () => require('../extensions/scratch3_numberbank')
 		
 };
 const CORE_EXTENSIONS = [

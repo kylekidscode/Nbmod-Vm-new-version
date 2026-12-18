@@ -569,6 +569,8 @@ const defaultBuiltinExtensions = {
     Vercel Api: () => require('../extensions/nb-vercelapi')
     Uk map: () => require('../extensions/scratch3-uk-map-extension')
     nbmod: () => require('../extensions/nbmod')
+    // even more mods
+    iftttWebhooks: () => require('../extensions/scratch3_iftttWebhooks')
 		
 };
 const CORE_EXTENSIONS = [
